@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Agentic AI System for Geospatial Compliance Validation (SPAR + KG + RAG)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<style>
+  :root{
+    --bg:#0A0F1A; --panel:#0f1730; --line:#88a7ff; --text:#EAF2FF; --muted:#C8D7FF;
+    --card:#17264D; --accent:#1a2f66; --good:#1faa5a; --warn:#f2a900; --bad:#e14949;
+  }
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial}
+  .top{padding:14px 18px;background:linear-gradient(90deg,#0A0F1A,#202A60);border-bottom:1px solid #213}
+  .title{font-weight:600}
+  .sub{font-size:12px;color:var(--muted);opacity:.9}
+  .wrap{padding:16px}
+  svg{width:100%;height:auto;background:var(--panel);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.32)}
+  .box{fill:#132048;stroke:#6f92ff;stroke-width:1.3}
+  .accent{fill:var(--accent)}
+  .muted{fill:#0f1c3f}
+  .txt{fill:var(--text);font-size:12px}
+  .small{fill:var(--muted);font-size:11px}
+  .badge{fill:#0d244a;stroke:#2a4d9a;stroke-width:1;rx:8}
+  .sep{stroke:#2a3a68;stroke-width:2}
+  .curve{fill:none;stroke:var(--line);stroke-width:1.8;stroke-linecap:round;marker-end:url(#arr)}
+  .curveD{fill:none;stroke:#7de0ff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:4 3;marker-end:url(#arr)}
+  .label{font-size:11px;fill:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="title">Agentic AI System for Geospatial Compliance Validation (SPAR + KG + RAG)</div>
+    <div class="sub">Leaflet UI · FastAPI · LangGraph (SPAR) · MCP (Read/Write) · ArcGIS FS/Parcel Fabric · Knowledge Graph · Vector RAG · Audit/Reflect</div>
+  </div>
+  <div class="wrap">
+    <svg viewBox="0 0 1400 860" role="img" aria-label="Agentic geospatial architecture diagram with non-overlapping flow arrows">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#88a7ff"></polygon>
+        </marker>
+      </defs>
+
+      <!-- Columns -->
+      <line x1="460" y1="40" x2="460" y2="820" class="sep"/>
+      <line x1="950" y1="40" x2="950" y2="820" class="sep"/>
+      <text x="140" y="60" class="txt" style="font-size:14px;font-weight:600">Client / UI</text>
+      <text x="640" y="60" class="txt" style="font-size:14px;font-weight:600">Service & Orchestration</text>
+      <text x="1120" y="60" class="txt" style="font-size:14px;font-weight:600">Data & AI Backends</text>
+
+      <!-- UI -->
+      <rect x="40" y="80" width="380" height="190" class="box accent"/>
+      <text x="58" y="103" class="txt">Map App (Leaflet + OSM)</text>
+      <text x="58" y="125" class="small">• Parcel picker / draw / identify</text>
+      <text x="58" y="143" class="small">• “Run Compliance Check”</text>
+      <text x="58" y="161" class="small">• Right panel: PASS / WARN / FAIL</text>
+      <text x="58" y="179" class="small">• Rule pills → open RAG citations</text>
+      <text x="58" y="197" class="small">• Bilingual EN/AR UI & reports</text>
+      <rect x="56" y="206" width="170" height="22" rx="11" class="badge"/>
+      <text x="64" y="221" class="small">Auth: OAuth2 (PKCE) + mTLS</text>
+
+      <rect x="40" y="294" width="380" height="110" class="box"/>
+      <text x="58" y="317" class="txt">Rule Docs (Upload)</text>
+      <text x="58" y="337" class="small">PDF / Word / Excel zoning bylaws</text>
+      <text x="58" y="355" class="small">Sent to backend for parse + index</text>
+
+      <!-- Service & Orchestration -->
+      <rect x="500" y="80" width="400" height="120" class="box accent"/>
+      <text x="518" y="103" class="txt">FastAPI Gateway</text>
+      <text x="518" y="125" class="small">• REST/JSON for UI</text>
+      <text x="518" y="143" class="small">• OAuth2 scopes, mTLS, rate limits</text>
+      <text x="518" y="161" class="small">• Calls Orchestrator + Tools</text>
+
+      <rect x="500" y="222" width="400" height="160" class="box"/>
+      <text x="518" y="245" class="txt">LLM Orchestrator (LangGraph)</text>
+      <text x="518" y="267" class="small">SPAR loop: Sense → Plan → Act → Reflect</text>
+      <text x="518" y="285" class="small">• Tool routing & retries</text>
+      <text x="518" y="303" class="small">• Policy-aware decisions (scopes, roles)</text>
+      <text x="518" y="321" class="small">• Bilingual prompts (EN/AR)</text>
+
+      <rect x="500" y="404" width="180" height="140" class="box"/>
+      <text x="518" y="427" class="txt">MCP-A (Read)</text>
+      <text x="518" y="447" class="small">ArcGIS FS / Parcel Fabric</text>
+      <text x="518" y="465" class="small">Titles / Zones / Encumbrances</text>
+      <text x="518" y="483" class="small">Imagery (OGC/STAC)</text>
+
+      <rect x="720" y="404" width="180" height="140" class="box"/>
+      <text x="738" y="427" class="txt">MCP-B (Write/Action)</text>
+      <text x="738" y="447" class="small">Permits / Work Orders</text>
+      <text x="738" y="465" class="small">Notifications / Tasks</text>
+      <text x="738" y="483" class="small">Evidence store write</text>
+
+      <rect x="500" y="572" width="400" height="110" class="box muted"/>
+      <text x="518" y="595" class="txt">Reflect / Audit Trail</text>
+      <text x="518" y="615" class="small">• Step logs (tool calls, params, results)</text>
+      <text x="518" y="633" class="small">• Evidence links (RuleID, metrics, tiles)</text>
+      <text x="518" y="651" class="small">• Next-action suggestions</text>
+
+      <!-- Data & AI Backends -->
+      <rect x="990" y="80" width="370" height="130" class="box"/>
+      <text x="1008" y="103" class="txt">ArcGIS Feature Services</text>
+      <text x="1008" y="125" class="small">Parcels, Zones, Encumbrances, Titles</text>
+      <text x="1008" y="143" class="small">Parcel Fabric topology rules</text>
+      <text x="1008" y="161" class="small">Deterministic measurements</text>
+
+      <rect x="990" y="214" width="370" height="22" rx="11" class="badge"/>
+      <text x="1000" y="229" class="small">Geometry / Validation Service (ArcGIS geoprocessing / geometry engine)</text>
+
+      <rect x="990" y="238" width="370" height="130" class="box"/>
+      <text x="1008" y="261" class="txt">Knowledge Graph (Authoritative)</text>
+      <text x="1008" y="283" class="small">Nodes: Zone, Rule, Exception</text>
+      <text x="1008" y="301" class="small">Props: RuleID, type, value, unit, appliesTo</text>
+      <rect x="1008" y="310" width="130" height="22" rx="11" class="badge"/>
+      <text x="1016" y="325" class="small">Join key: RuleID</text>
+
+      <rect x="990" y="396" width="370" height="130" class="box"/>
+      <text x="1008" y="419" class="txt">Vector Store (RAG)</text>
+      <text x="1008" y="441" class="small">Chunks of policy PDFs with embeddings</text>
+      <text x="1008" y="459" class="small">Meta: RuleID, doc, section, page</text>
+      <rect x="1008" y="468" width="200" height="22" rx="11" class="badge"/>
+      <text x="1016" y="483" class="small">Returns citations for explanations</text>
+
+      <rect x="990" y="554" width="370" height="128" class="box"/>
+      <text x="1008" y="577" class="txt">Rule Parser & ETL</text>
+      <text x="1008" y="599" class="small">Extract numeric constraints from PDFs</text>
+      <text x="1008" y="617" class="small">Normalize → KG (RuleID + values)</text>
+      <text x="1008" y="635" class="small">Chunk + embed → Vector store</text>
+
+      <rect x="990" y="706" width="370" height="114" class="box"/>
+      <text x="1008" y="729" class="txt">Downstream Systems</text>
+      <text x="1008" y="751" class="small">Permits / Case Mgmt / Work Orders</text>
+      <text x="1008" y="769" class="small">Notifications / Field Ops</text>
+
+      <!-- ===================== Non-overlapping Flows (orthogonal elbow paths) ===================== -->
+
+      <!-- Define elbow styles -->
+      <style>
+        .elbow{fill:none;stroke:var(--line);stroke-width:1.8;stroke-linecap:round;marker-end:url(#arr)}
+        .elbowD{fill:none;stroke:#7de0ff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:4 3;marker-end:url(#arr)}
+      </style>
+
+      <!-- UI → FastAPI (Run check) : right → up → right to avoid labels -->
+      <path class="elbow" d="M420,150 L460,150 L460,120 L500,120 L500,150"/>
+      <text class="label" x="420" y="142">Run check</text>
+
+      <!-- UI Upload PDF → FastAPI : right → up → right into FastAPI -->
+      <path class="elbow" d="M420,345 L460,345 L460,140 L500,140"/>
+      <text class="label" x="420" y="332">Upload PDF</text>
+
+      <!-- FastAPI → Orchestrator (SPAR request) : short vertical -->
+      <path class="elbow" d="M700,200 L700,222"/>
+      <text class="label" x="708" y="214">SPAR request</text>
+
+      <!-- Orchestrator → MCP-A (Sense/Act read) : short vertical -->
+      <path class="elbow" d="M700,382 L700,404"/>
+      <text class="label" x="708" y="396">Sense/Act (read)</text>
+
+      <!-- Orchestrator → Feature Services (Parcels/Zones) : up along service column then right -->
+      <path class="elbow" d="M680,436 L680,120 L990,120"/>
+      <text class="label" x="820" y="112">Parcels/Zones</text>
+
+      <!-- Orchestrator → Geometry Service (buffer/intersect/setback) : right at orchestrator level then up into badge -->
+      <path class="elbow" d="M700,382 L820,382 L820,226 L990,226"/>
+      <text class="label" x="760" y="236">Geometry checks (buffer / intersect / setback)</text>
+
+      <!-- Geometry badge → Feature Services : short vertical (offset to avoid text) -->
+      <path class="elbow" d="M1185,226 L1185,210"/>
+
+      <!-- Plan (rules) → Knowledge Graph : straight horizontal with buffer -->
+      <path class="elbow" d="M900,302 L950,302 L990,302"/>
+      <text class="label" x="910" y="292">Plan (rules)</text>
+
+      <!-- Explain (citations) → Vector Store : dashed horizontal with buffer -->
+      <path class="elbowD" d="M900,462 L950,462 L990,462"/>
+      <text class="label" x="910" y="452">Explain (citations)</text>
+
+      <!-- Orchestrator → Reflect/Audit : dashed vertical to left of MCP boxes -->
+      <path class="elbowD" d="M700,382 L700,572"/>
+      <text class="label" x="708" y="520">Evidence, tool logs</text>
+
+      <!-- Reflect → Downstream : right → down → right (clean L path near bottom) -->
+      <path class="elbow" d="M900,627 L950,627 L950,762 L990,762"/>
+      <text class="label" x="860" y="650">Draft permit / WO</text>
+
+      <!-- FastAPI → UI (results back) : left → down → left under UI title to avoid bullets) -->
+      <path class="elbow" d="M500,170 L460,170 L460,190 L420,190"/>
+      <text class="label" x="290" y="202">PASS/WARN/FAIL + citations</text>
+
+      <!-- Legend -->
+      <rect x="40" y="760" width="880" height="80" class="box"/>
+      <text x="58" y="785" class="txt">Legend & Notes</text>
+      <text x="58" y="805" class="small">• KG = authoritative numeric rules for geometry checks • RAG = text citations only • Join key = RuleID • All actions audited in Reflect store • Bilingual prompts/outputs</text>
+    </svg>
+
+    <h3 style="color:#EAF2FF;font-family:Inter,Segoe UI,Arial;margin-top:20px;">Applicability Across Government Domains</h3>
+    <table style="width:100%;border-collapse:collapse;color:#C8D7FF;font-size:13px;background:#0f1730;border:1px solid #2a3a68;border-radius:8px;overflow:hidden;">
+      <thead>
+        <tr style="border-bottom:1px solid #2a3a68;background:#132048;">
+          <th style="text-align:left;padding:10px 12px;">Domain</th>
+          <th style="text-align:left;padding:10px 12px;">Example Use</th>
+          <th style="text-align:left;padding:10px 12px;">Data Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:10px 12px;">Urban Planning / Permitting</td><td style="padding:10px 12px;">Zoning &amp; setback validation</td><td style="padding:10px 12px;">Parcels ↔ Zones ↔ By-laws</td></tr>
+        <tr style="background:#0f1c3f;"><td style="padding:10px 12px;">Land Registry</td><td style="padding:10px 12px;">Parcel title conflict detection</td><td style="padding:10px 12px;">Parcel ↔ Ownership ↔ Encumbrances</td></tr>
+        <tr><td style="padding:10px 12px;">Environmental Regulation</td><td style="padding:10px 12px;">Pollution buffer checks, protected-area violations</td><td style="padding:10px 12px;">Site ↔ Buffer ↔ Threshold Rules</td></tr>
+        <tr style="background:#0f1c3f;"><td style="padding:10px 12px;">Public Works / Utilities</td><td style="padding:10px 12px;">Excavation or asset-coordination approval</td><td style="padding:10px 12px;">Work ↔ Infrastructure ↔ Clearance zones</td></tr>
+        <tr><td style="padding:10px 12px;">Transportation</td><td style="padding:10px 12px;">Road-safety or routing compliance</td><td style="padding:10px 12px;">Network ↔ Standards ↔ Incident logs</td></tr>
+        <tr style="background:#0f1c3f;"><td style="padding:10px 12px;">Disaster &amp; Risk Management</td><td style="padding:10px 12px;">Risk zoning &amp; recovery prioritization</td><td style="padding:10px 12px;">Hazard ↔ Population ↔ Response assets</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>
